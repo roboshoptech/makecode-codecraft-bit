@@ -1,6 +1,6 @@
 {
     "name": "codecraftbit",
-    "version": "1.0.1",
+    "version": "2.0.0",
     "description": "Codecraft:bit MakeCode extension",
     "license": "MIT",
     "dependencies": {
@@ -8,7 +8,9 @@
     },
     "files": [
         "README.md",
-        "codecraftbit.ts"
+        "codecraftbit.ts",
+        "codecraftbit-v2.cpp",
+        "codecraftbit-v2.ts"
     ],
     "testFiles": [
         "test.ts"
