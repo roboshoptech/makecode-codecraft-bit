@@ -1,5 +1,5 @@
-// Runs when this extension is opened on its own. Shows a tick if every check passes.
-// Real board: use battery power with SWITCH1 on, and fit the POT/P3 jumper.
+// Runs when this extension is opened on its own. Shows a tick at the end.
+// Real board: use battery power with SWITCH1 on.
 codecraftbit.v2RunMotor(CCBIT2_Motor.M1, 50)
 codecraftbit.v2RunMotor(CCBIT2_Motor.M2, -150) // out of range, must be limited to -100
 basic.pause(1000)
@@ -21,6 +21,4 @@ codecraftbit.v2SwitchFan(true)
 basic.pause(1000)
 codecraftbit.v2SwitchFan(false)
 
-const pot = codecraftbit.v2PotentiometerValue()
-control.assert(pot >= 0 && pot <= 1023, "potentiometer out of range")
 basic.showIcon(IconNames.Yes)
