@@ -91,20 +91,4 @@ namespace codecraftbit {
       Math.round((Math.constrain(speed, 0, 100) * 1023) / 100),
     );
   }
-
-  /**
-   * Read the potentiometer, from 0 to 1023. Needs the POT/P3 jumper.
-   * P3 is shared with the LED screen, so the screen turns off for a moment and is then turned on.
-   */
-  //% blockId=codecraftbit_v2_pot_value
-  //% block="potentiometer value"
-  //% subcategory=Sensors group="Potentiometer" weight=50
-  export function v2PotentiometerValue(): number {
-    led.enable(false);
-    pins.analogReadPin(AnalogPin.P3); // connect P3 to the analog reader
-    control.waitMicros(5000); // samples arrive in the background: wait for one taken with the screen off
-    const value = pins.analogReadPin(AnalogPin.P3);
-    led.enable(true);
-    return value;
-  }
 }
