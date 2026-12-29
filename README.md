@@ -4,7 +4,12 @@ Makecode Micro:bit extension for Roboshop Codecraft:bit
 
 ## Version 2 board (micro:bit V2)
 
-Use the blocks under **Version 2** for the version 2 board. The other blocks are for the first board. Do not use both sets in one project, because they share pins.
+On the version 2 board, use these blocks:
+
+- **Actuators**: the **DC Motor V2** and **Fan** groups
+- **Sensors**: **potentiometer value**, in the **Potentiometer** group
+
+The **DC Motor** group and **read potentiometer** are for the first board. Do not mix them with the version 2 blocks in one project, because they share pins. The servo block works with both.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {

@@ -35,7 +35,7 @@ namespace codecraftbit {
    */
   //% blockId=codecraftbit_v2_motor_run
   //% block="run motor $motor at speed $speed \\%"
-  //% subcategory="Version 2" group="Motor" weight=100
+  //% subcategory=Actuators group="DC Motor V2" weight=100
   //% speed.min=-100 speed.max=100 speed.defl=50
   export function v2RunMotor(motor: CCBIT2_Motor, speed: number): void {
     const s = Math.round(Math.constrain(speed, -100, 100));
@@ -48,7 +48,7 @@ namespace codecraftbit {
    */
   //% blockId=codecraftbit_v2_motor_stop
   //% block="stop motor $motor"
-  //% subcategory="Version 2" group="Motor" weight=90
+  //% subcategory=Actuators group="DC Motor V2" weight=90
   export function v2StopMotor(motor: CCBIT2_Motors): void {
     v2WriteMotors(motor, 0);
   }
@@ -59,7 +59,7 @@ namespace codecraftbit {
    */
   //% blockId=codecraftbit_v2_motor_brake
   //% block="brake motor $motor"
-  //% subcategory="Version 2" group="Motor" weight=80
+  //% subcategory=Actuators group="DC Motor V2" weight=80
   export function v2BrakeMotor(motor: CCBIT2_Motors): void {
     v2WriteMotors(motor, 100);
   }
@@ -70,7 +70,7 @@ namespace codecraftbit {
    */
   //% blockId=codecraftbit_v2_fan_switch
   //% block="turn fan $on"
-  //% subcategory="Version 2" group="Fan" weight=70
+  //% subcategory=Actuators group="Fan" weight=70
   //% on.shadow="toggleOnOff" on.defl=true
   export function v2SwitchFan(on: boolean): void {
     v2SetFanSpeed(on ? 100 : 0);
@@ -82,7 +82,7 @@ namespace codecraftbit {
    */
   //% blockId=codecraftbit_v2_fan_speed
   //% block="set fan speed $speed \\%"
-  //% subcategory="Version 2" group="Fan" weight=60
+  //% subcategory=Actuators group="Fan" weight=60
   //% speed.min=0 speed.max=100 speed.defl=50
   export function v2SetFanSpeed(speed: number): void {
     // Always analog, even for on and off: switching P8 to digital and back can take a servo's PWM channel.
@@ -98,7 +98,7 @@ namespace codecraftbit {
    */
   //% blockId=codecraftbit_v2_pot_value
   //% block="potentiometer value"
-  //% subcategory="Version 2" group="Potentiometer" weight=50
+  //% subcategory=Sensors group="Potentiometer" weight=50
   export function v2PotentiometerValue(): number {
     led.enable(false);
     pins.analogReadPin(AnalogPin.P3); // connect P3 to the analog reader
